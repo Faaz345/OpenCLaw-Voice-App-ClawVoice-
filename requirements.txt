@@ -1,0 +1,14 @@
+pvporcupine>=4,<5
+pvrecorder==1.2.7
+pyaudio==0.2.14
+webrtcvad-wheels==2.0.14
+requests==2.32.3
+python-dotenv==1.0.1
+urllib3==2.2.3
+pyttsx3==2.98
+pystray==0.19.5
+Pillow==11.1.0
+SpeechRecognition>=3.14.0
+fastapi==0.116.1
+uvicorn==0.35.0
+python-multipart==0.0.20

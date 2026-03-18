@@ -1,0 +1,99 @@
+{
+  "name": "clawvoice-desktop-ui",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "build:backend": "python scripts/build_backend_exe.py",
+    "make:icon": "node scripts/generate-icons.cjs",
+    "dist:win": "npm run build:backend && npm run make:icon && npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^24.13.3",
+    "jimp": "^0.22.12",
+    "png-to-ico": "^2.1.8",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.clawvoice.desktop",
+    "productName": "ClawVoice",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "../../backend_launcher.py",
+        "to": "clawvoice-runtime/backend_launcher.py"
+      },
+      {
+        "from": "../../dist-backend/clawvoice-local-api.exe",
+        "to": "clawvoice-runtime/clawvoice-local-api.exe"
+      },
+      {
+        "from": "../../config.py",
+        "to": "clawvoice-runtime/config.py"
+      },
+      {
+        "from": "../../api",
+        "to": "clawvoice-runtime/api"
+      },
+      {
+        "from": "../../audio",
+        "to": "clawvoice-runtime/audio"
+      },
+      {
+        "from": "../../core",
+        "to": "clawvoice-runtime/core"
+      },
+      {
+        "from": "../../utils",
+        "to": "clawvoice-runtime/utils"
+      },
+      {
+        "from": "../../apps/voice_api",
+        "to": "clawvoice-runtime/apps/voice_api"
+      },
+      {
+        "from": "../../assets/clawvoice.ico",
+        "to": "assets/clawvoice.ico"
+      },
+      {
+        "from": "../../assets/clawvoice.png",
+        "to": "assets/clawvoice.png"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "../../assets/clawvoice.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ClawVoice",
+      "license": "LICENSE-EULA.txt"
+    }
+  }
+}
