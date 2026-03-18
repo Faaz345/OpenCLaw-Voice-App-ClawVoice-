@@ -2,6 +2,8 @@
   "name": "clawvoice-desktop-ui",
   "version": "0.1.0",
   "private": true,
+  "description": "ClawVoice desktop client: voice interface for OpenClaw",
+  "license": "MIT",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
